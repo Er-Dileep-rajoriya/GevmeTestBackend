@@ -1,0 +1,10 @@
+SELECT c.first_name, c.id
+FROM customers AS c
+LEFT JOIN orders AS O
+ON o.customer_id=c.id
+INNER JOIN order_items AS oi
+ON oi.order_id=o.id
+WHERE o.status='ACTIVE'
+AND o.order_data='2023'
+order by o.order_data DESC
+LIMIT 5;
